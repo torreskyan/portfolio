@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyan Prince D. Torres | Cybersecurity & SOC Specialist</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#080c14',
+            cyberNavy: '#0f172a',
+            cyberCard: '#111927',
+            cyberCyan: '#00e5ff',
+            cyberGreen: '#00ff66',
+            cyberPurple: '#a855f7',
+            cyberAmber: '#f59e0b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px rgba(0, 229, 255, 0.25)',
+            'glow-green': '0 0 25px rgba(0, 255, 102, 0.25)',
+            'glow-sm': '0 0 10px rgba(0, 229, 255, 0.3)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Cybersecurity background grid & ambient scanline effect */
+    .bg-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+    }
+    
+    .scanline-overlay {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    /* Custom Terminal Scrollbar */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: #080c14;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #00e5ff44;
+      border-radius: 4px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff88;
+    }
+
+    /* Pulse animation */
+    @keyframes radarPulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .radar-pulse {
+      animation: radarPulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-cyberDark text-slate-200 font-sans antialiased selection:bg-cyberCyan selection:text-black relative">
+  <!-- Scanline subtle aesthetic layer -->
+  <div class="fixed inset-0 scanline-overlay z-50 pointer-events-none opacity-40"></div>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="fixed top-20 left-10 w-96 h-96 bg-cyberCyan/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-20 right-10 w-96 h-96 bg-cyberGreen/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cyberDark/80 border-b border-cyan-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Monogram / Brand -->
+      <a href="#" class="group flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-cyberNavy border border-cyberCyan/30 flex items-center justify-center font-mono font-bold text-cyberCyan group-hover:border-cyberCyan group-hover:shadow-glow-sm transition-all duration-300 overflow-hidden">
+          <img src="profile.png" alt="KT" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='profile.jpg'; this.onerror=function(){this.parentElement.innerHTML='KT';};" />
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-white group-hover:text-cyberCyan transition-colors">Kyan Prince Torres</span>
+          <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyberGreen animate-ping"></span>
+            <span class="text-cyberGreen">SOC READY</span> • BSIT
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 font-mono text-sm">
+        <a href="#about" class="text-slate-300 hover:text-cyberCyan transition-colors">About</a>
+        <a href="#projects" class="text-slate-300 hover:text-cyberCyan transition-colors">Projects</a>
+        <a href="#skills" class="text-slate-300 hover:text-cyberCyan transition-colors">Skills &amp; Certs</a>
+        <a href="#experience" class="text-slate-300 hover:text-cyberCyan transition-colors">Experience</a>
+        <a href="#contact" class="text-slate-300 hover:text-cyberCyan transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#contact" class="px-4 py-2 text-xs font-mono font-semibold rounded-lg border border-cyberCyan/40 text-cyberCyan hover:bg-cyberCyan hover:text-cyberDark hover:shadow-glow-cyan transition-all duration-300 flex items-center gap-2">
+          <i class="fa-solid fa-terminal text-[11px]"></i> Get In Touch
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle menu" class="md:hidden p-2 text-slate-400 hover:text-cyberCyan focus:outline-none">
+        <i class="fa-solid fa-bars-staggered text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pt-3 pb-6 bg-cyberCard border-b border-cyberCyan/20 font-mono text-sm space-y-4">
+      <a href="#about" class="block text-slate-200 hover:text-cyberCyan" onclick="toggleMenu()"><span class="text-cyberCyan">01.</span> About</a>
+      <a href="#projects" class="block text-slate-200 hover:text-cyberCyan" onclick="toggleMenu()"><span class="text-cyberCyan">02.</span> Projects</a>
+      <a href="#skills" class="block text-slate-200 hover:text-cyberCyan" onclick="toggleMenu()"><span class="text-cyberCyan">03.</span> Skills &amp; Certs</a>
+      <a href="#experience" class="block text-slate-200 hover:text-cyberCyan" onclick="toggleMenu()"><span class="text-cyberCyan">04.</span> Experience</a>
+      <a href="#contact" class="block text-slate-200 hover:text-cyberCyan" onclick="toggleMenu()"><span class="text-cyberCyan">05.</span> Contact</a>
+      <div class="pt-2 border-t border-slate-700/50">
+        <a href="#contact" class="w-full text-center block px-4 py-2.5 text-xs font-mono font-semibold rounded-lg bg-cyberCyan/10 border border-cyberCyan/50 text-cyberCyan" onclick="toggleMenu()">
+          Initialize Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-grid">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-32 flex flex-col lg:flex-row items-center gap-12">
+      <!-- Left Hero Content -->
+      <div class="w-full lg:w-7/12 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyberNavy/90 border border-cyberCyan/30 text-cyberCyan text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-cyberGreen animate-ping"></span>
+          <span>486h Cybersecurity Internship Ready</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberCyan via-teal-300 to-cyberGreen">Kyan Prince Torres</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl font-medium text-slate-300 font-mono flex items-center flex-wrap gap-2">
+          <span>&gt; Cybersecurity &amp; IT Specialist</span>
+          <span class="text-cyberCyan">|</span>
+          <span class="text-emerald-400">SOC &amp; Threat Detection Builder</span>
+        </p>
+
+        <p class="text-slate-400 text-base leading-relaxed max-w-2xl">
+          BS Information Technology (Cybersecurity Specialization) senior at <strong class="text-slate-200">De La Salle Lipa</strong>. Architecting virtual multi-node SOC environments, computer vision public safety deployments, and automated telemetry correlation pipelines. Driven by a blue-team defense-in-depth mindset.
+        </p>
+
+        <!-- Metrics Callout Row -->
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl">
+          <div class="p-3.5 rounded-xl bg-cyberNavy/60 border border-cyberCyan/20 text-center">
+            <span class="block text-2xl font-extrabold text-cyberCyan font-mono">486h</span>
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">OJT Hours Target</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyberNavy/60 border border-cyberGreen/20 text-center">
+            <span class="block text-2xl font-extrabold text-cyberGreen font-mono">1st Place</span>
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">Best Thesis Winner</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyberNavy/60 border border-purple-500/20 text-center">
+            <span class="block text-2xl font-extrabold text-purple-400 font-mono">Blue Team</span>
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">SIEM &amp; NIDS Focus</span>
+          </div>
+        </div>
+
+        <!-- Hero Buttons -->
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#projects" class="px-6 py-3 rounded-lg bg-cyberCyan text-cyberDark font-mono font-semibold text-sm hover:shadow-glow-cyan hover:bg-white transition-all duration-300 flex items-center gap-2">
+            <i class="fa-solid fa-folder-open"></i> Explore Systems &amp; Labs
+          </a>
+          <button onclick="copyEmailToClipboard()" class="px-6 py-3 rounded-lg border border-slate-700 bg-cyberNavy/80 hover:border-cyberCyan text-slate-200 hover:text-cyberCyan font-mono text-sm transition-all duration-300 flex items-center gap-2 group">
+            <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
+            <span id="copyEmailBtnText">Copy Email</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Cyber Terminal -->
+      <div class="w-full lg:w-5/12">
+        <div class="rounded-xl border border-cyberCyan/30 bg-cyberCard shadow-2xl overflow-hidden font-mono text-xs">
+          <!-- Terminal Window Header -->
+          <div class="px-4 py-3 bg-cyberNavy border-b border-cyberCyan/20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+              <span class="ml-2 text-slate-400 text-[11px]">kyan@threat-ops-station: ~</span>
+            </div>
+            <div class="text-[10px] text-cyberCyan flex items-center gap-1">
+              <i class="fa-solid fa-shield-halved"></i> LIVE_SESSION
+            </div>
+          </div>
+
+          <!-- Terminal Body & History -->
+          <div id="terminalBody" class="p-4 h-84 overflow-y-auto space-y-2.5 terminal-scroll text-slate-300">
+            <div class="text-slate-500">// Welcome to Kyan Torres's interactive security console.</div>
+            <div class="text-slate-500">// Type <span class="text-cyberCyan font-semibold">help</span> to view available operations.</div>
+            
+            <div class="mt-2">
+              <span class="text-cyberGreen font-bold">kyan@soc-node:~$</span> <span class="text-white">whoami</span>
+              <div class="pl-2 mt-1 text-slate-300 border-l border-cyberCyan/30">
+                <span class="text-cyberCyan font-semibold">Kyan Prince D. Torres</span> — Cybersecurity Specialist, SOC Telemetry Engineer, De La Salle Lipa.
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <span class="text-cyberGreen font-bold">kyan@soc-node:~$</span> <span class="text-white">cat status.log</span>
+              <div class="pl-2 mt-1 text-slate-300 border-l border-cyberGreen/30">
+                [OK] Thesis Award: Best Thesis System Development Track (Project ZONEX)<br/>
+                [OK] Readiness: 486h Internship for SOC / Security Analyst roles<br/>
+                [OK] Active Labs: Wazuh SIEM, Splunk Enterprise, Suricata, HoneyShield
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Interactive Input Line -->
+          <form id="terminalForm" class="flex items-center border-t border-slate-800 bg-cyberDark px-3 py-2.5 gap-2" onsubmit="handleTerminalCommand(event)">
+            <span class="text-cyberGreen font-mono font-bold text-xs">&gt;</span>
+            <input 
+              id="terminalInput" 
+              type="text" 
+              autocomplete="off" 
+              placeholder="type 'contact', 'help', 'skills', 'projects'..." 
+              class="w-full bg-transparent text-slate-200 placeholder:text-slate-600 focus:outline-none text-xs font-mono"
+            />
+            <button type="submit" class="text-cyberCyan hover:text-white px-2 py-0.5 text-[11px] rounded bg-cyberNavy border border-cyberCyan/30">
+              Run
+            </button>
+          </form>
+        </div>
+        <p class="text-center text-[11px] text-slate-500 font-mono mt-2 flex items-center justify-center gap-1">
+          <i class="fa-solid fa-keyboard text-cyberCyan"></i> Try typing <code class="text-cyberCyan">contact</code> or <code class="text-cyberCyan">projects</code> in the terminal
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 border-t border-slate-800/80 bg-cyberDark/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex items-center gap-4 mb-12">
+          <span class="text-cyberCyan font-mono text-sm tracking-wider">01. OVERVIEW</span>
+          <div class="h-px bg-slate-800 flex-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+            <h2 class="text-3xl font-bold text-white tracking-tight">
+              Defending Systems Through Rigorous Telemetry &amp; Purpose-Built Software
+            </h2>
+            <p>
+              I am a final-year <strong class="text-cyberCyan font-medium">BS in Information Technology (Cybersecurity Major)</strong> student at <strong class="text-white font-medium">De La Salle Lipa</strong> (expected completion: 2027). My foundation bridges core defensive infrastructure, security incident monitoring, and intelligent software engineering.
+            </p>
+            <p>
+              Rather than treating cybersecurity merely as theoretical policy, I build and validate defensive architectures: deploying <strong class="text-slate-100">Wazuh SIEM</strong> clusters, writing targeted <strong class="text-slate-100">Splunk SPL queries</strong>, monitoring simulated threat attacks via <strong class="text-slate-100">Suricata NIDS</strong>, and engineering autonomous computer vision systems using <strong class="text-slate-100">YOLOv11 &amp; Python</strong>.
+            </p>
+            <p>
+              Beyond the terminal, I serve the community as an elected <strong class="text-emerald-400 font-medium">Sangguniang Kabataan Councilor (Brgy 11, Lipa City)</strong>, directing youth governance and public initiatives. This blend makes me uniquely disciplined in crisis decision-making, organizational structure, and team coordination.
+            </p>
+
+            <!-- Highlights Checklist -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 font-mono text-xs">
+              <div class="flex items-center gap-2 p-3 rounded-lg bg-cyberNavy/40 border border-slate-800">
+                <i class="fa-solid fa-certificate text-cyberCyan"></i>
+                <span>Google Cybersecurity Certified</span>
+              </div>
+              <div class="flex items-center gap-2 p-3 rounded-lg bg-cyberNavy/40 border border-slate-800">
+                <i class="fa-solid fa-trophy text-cyberGreen"></i>
+                <span>Best Thesis Winner (DLSL)</span>
+              </div>
+              <div class="flex items-center gap-2 p-3 rounded-lg bg-cyberNavy/40 border border-slate-800">
+                <i class="fa-solid fa-network-wired text-purple-400"></i>
+                <span>SIEM &amp; NIDS Lab Architect</span>
+              </div>
+              <div class="flex items-center gap-2 p-3 rounded-lg bg-cyberNavy/40 border border-slate-800">
+                <i class="fa-solid fa-users text-amber-400"></i>
+                <span>Public Governance Leadership</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Profile Card with Fallback -->
+          <div class="lg:col-span-5">
+            <div class="p-6 rounded-2xl bg-cyberCard/90 border border-cyberCyan/20 backdrop-blur-xl space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyberCyan/30 to-cyberGreen/30 border-2 border-cyberCyan/60 overflow-hidden flex items-center justify-center text-2xl font-bold font-mono text-white shadow-glow-sm relative group flex-shrink-0">
+                  <img 
+                    src="profile.png" 
+                    alt="Kyan Prince Torres" 
+                    class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    onerror="this.onerror=null; this.src='profile.jpg'; this.onerror=function(){this.parentElement.innerHTML='<span class=\'font-mono text-cyberCyan\'>KT</span>';};"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Kyan Prince D. Torres</h3>
+                  <p class="text-xs text-cyberCyan font-mono">SOC Analyst &amp; Incident Detection Trainee</p>
+                  <p class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> Lipa City, Batangas / Metro Manila</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 border-t border-slate-800 pt-4 text-xs font-mono">
+                <div class="flex justify-between py-1.5 border-b border-slate-800/50">
+                  <span class="text-slate-400">Institution:</span>
+                  <span class="text-slate-200">De La Salle Lipa</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-800/50">
+                  <span class="text-slate-400">Degree:</span>
+                  <span class="text-slate-200">BS Information Technology</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-800/50">
+                  <span class="text-slate-400">Specialization:</span>
+                  <span class="text-cyberCyan font-semibold">Cybersecurity</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-800/50">
+                  <span class="text-slate-400">Required Internship:</span>
+                  <span class="text-cyberGreen font-semibold">486 Hours (On-site / Hybrid)</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-800/50">
+                  <span class="text-slate-400">Primary Targets:</span>
+                  <span class="text-slate-200">SOC Tier 1, Threat Hunter, Jr NetSec</span>
+                </div>
+              </div>
+
+              <!-- Radar Live Badge -->
+              <div class="p-3.5 rounded-xl bg-cyberDark border border-cyberGreen/30 flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-cyberGreen radar-pulse"></div>
+                <div class="text-xs font-mono text-slate-300">
+                  <span class="text-cyberGreen font-semibold">Status:</span> Open for immediate internship interviews &amp; security projects.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS ==================== -->
+    <section id="projects" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between flex-wrap gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-4 mb-2">
+            <span class="text-cyberCyan font-mono text-sm tracking-wider">02. EVIDENCE OF WORK</span>
+            <div class="h-px bg-slate-800 w-24"></div>
+          </div>
+          <h2 class="text-3xl font-extrabold text-white">Featured Engineering &amp; Security Labs</h2>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs" id="projectFilterGroup">
+          <button onclick="filterProjects('all')" class="filter-btn px-3 py-1.5 rounded-md bg-cyberCyan text-cyberDark font-bold transition-all" data-cat="all">All</button>
+          <button onclick="filterProjects('soc')" class="filter-btn px-3 py-1.5 rounded-md bg-cyberCard border border-slate-700 text-slate-300 hover:border-cyberCyan transition-all" data-cat="soc">SOC &amp; SIEM</button>
+          <button onclick="filterProjects('cv')" class="filter-btn px-3 py-1.5 rounded-md bg-cyberCard border border-slate-700 text-slate-300 hover:border-cyberCyan transition-all" data-cat="cv">Computer Vision &amp; IoT</button>
+          <button onclick="filterProjects('tools')" class="filter-btn px-3 py-1.5 rounded-md bg-cyberCard border border-slate-700 text-slate-300 hover:border-cyberCyan transition-all" data-cat="tools">Tooling &amp; Scripts</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projectsContainer">
+        
+        <!-- PROJECT 1: ZONEX (Award Winner) -->
+        <div class="project-card group rounded-2xl bg-cyberCard border border-cyberCyan/30 hover:border-cyberCyan transition-all duration-300 overflow-hidden flex flex-col" data-category="cv">
+          <div class="p-6 pb-4 border-b border-slate-800/60 bg-cyberNavy/40 flex items-start justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-mono font-semibold mb-2">
+                <i class="fa-solid fa-trophy"></i> Best Thesis - System Dev Track
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-cyberCyan transition-colors">
+                Project ZONEX: Contactless Traffic Enforcement
+              </h3>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 flex items-center justify-center text-cyberCyan">
+              <i class="fa-solid fa-camera-viewfinder text-base"></i>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Automated contactless traffic enforcement system deployed to curb illegal PUV loading/unloading violations along JP Laurel Highway. Integrated with Dahua IP cameras, geofenced polygon violation zones, and automated evidence package dispatch.
+            </p>
+
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">Key Architecture:</div>
+              <ul class="text-xs text-slate-300 space-y-1.5 font-mono">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> YOLOv11 Computer Vision inference pipeline</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Polygon-based virtual zone intrusion triggers</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Real-time evidence log generation &amp; SMS alerts</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Secure dispute resolution &amp; administrative portal</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">YOLOv11</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Python</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Dahua RTSP</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Supabase</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: HoneyShield SOC -->
+        <div class="project-card group rounded-2xl bg-cyberCard border border-cyberCyan/30 hover:border-cyberCyan transition-all duration-300 overflow-hidden flex flex-col" data-category="soc">
+          <div class="p-6 pb-4 border-b border-slate-800/60 bg-cyberNavy/40 flex items-start justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cyberCyan/10 border border-cyberCyan/30 text-cyberCyan text-[11px] font-mono font-semibold mb-2">
+                <i class="fa-solid fa-shield-virus"></i> Deception Defense &amp; SOC Platform
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-cyberCyan transition-colors">
+                HoneyShield SOC Deception Network
+              </h3>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 flex items-center justify-center text-cyberCyan">
+              <i class="fa-solid fa-hexagon-nodes text-base"></i>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Full-stack security deception platform featuring distributed honeypot sensor probes, telemetry ingestion, proactive firewall IP blocking, and MITRE ATT&amp;CK matrix mapping.
+            </p>
+
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">Key Architecture:</div>
+              <ul class="text-xs text-slate-300 space-y-1.5 font-mono">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Deceptive SSH/HTTP trap daemons simulating vulnerabilities</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Real-time brute-force rate-limiting via IP tables</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> MITRE ATT&amp;CK classification (Initial Access / Discovery)</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Interactive React operations dashboard for analyst review</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Honeypots</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">MITRE ATT&amp;CK</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">React.js</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Flask API</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Linux Iptables</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3: Multi-Node Virtual SOC Lab -->
+        <div class="project-card group rounded-2xl bg-cyberCard border border-slate-800 hover:border-cyberCyan transition-all duration-300 overflow-hidden flex flex-col" data-category="soc">
+          <div class="p-6 pb-4 border-b border-slate-800/60 bg-cyberNavy/40 flex items-start justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-purple-500/10 border border-purple-500/30 text-purple-400 text-[11px] font-mono font-semibold mb-2">
+                <i class="fa-solid fa-server"></i> SIEM &amp; Detection Engineering
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-cyberCyan transition-colors">
+                Virtual Multi-Node SOC Lab &amp; Telemetry Pipeline
+              </h3>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-network-wired text-base"></i>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Enterprise simulation environment built for adversary emulation and proactive log analysis. Employs Wazuh SIEM, Splunk Enterprise, and Suricata to detect lateral movement and credential dumping.
+            </p>
+
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">Key Architecture:</div>
+              <ul class="text-xs text-slate-300 space-y-1.5 font-mono">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Wazuh Manager, Agent nodes, and Splunk forwarders</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Custom Suricata NIDS rule creation for suspicious payloads</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Splunk SPL queries targeting brute force &amp; recon anomalies</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Kali adversary emulation testing defense configurations</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Wazuh SIEM</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Splunk SPL</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Suricata</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Ubuntu Server</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Windows Server</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 4: Smart Security Scripting & Automation -->
+        <div class="project-card group rounded-2xl bg-cyberCard border border-slate-800 hover:border-cyberCyan transition-all duration-300 overflow-hidden flex flex-col" data-category="tools">
+          <div class="p-6 pb-4 border-b border-slate-800/60 bg-cyberNavy/40 flex items-start justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-semibold mb-2">
+                <i class="fa-solid fa-code"></i> Python Automation &amp; SecOps
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-cyberCyan transition-colors">
+                SecTools: Automation &amp; Threat Scanners
+              </h3>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-terminal text-base"></i>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Custom tool suite developed in Python for rapid log parsing, automated workspace backup orchestration, Wireshark packet capture parsing, and Nmap automated vulnerability enumeration.
+            </p>
+
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">Key Architecture:</div>
+              <ul class="text-xs text-slate-300 space-y-1.5 font-mono">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Automated PCAP inspection scripts isolating rogue handshakes</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Modular Nmap automation generating formatted HTML reports</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Syslog triage scripts isolating 4xx/5xx abnormal spikes</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyberGreen"></i> Packet Tracer topology test harness validation</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Python 3</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Nmap API</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Wireshark/Tshark</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Bash</span>
+              <span class="px-2 py-1 rounded bg-cyberNavy border border-slate-700 text-cyan-300">Burp Suite</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS & CERTIFICATIONS ==================== -->
+    <section id="skills" class="py-20 border-t border-slate-800/80 bg-cyberDark/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-4 mb-12">
+          <span class="text-cyberCyan font-mono text-sm tracking-wider">03. ARSENAL &amp; CREDENTIALS</span>
+          <div class="h-px bg-slate-800 flex-1"></div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <!-- Column 1: Security & SIEM -->
+          <div class="p-6 rounded-2xl bg-cyberCard border border-slate-800 hover:border-cyberCyan/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-cyberCyan/10 border border-cyberCyan/30 flex items-center justify-center text-cyberCyan text-xl mb-4">
+              <i class="fa-solid fa-shield-cat"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Security &amp; SIEM Operations</h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">Incident detection, correlation, log auditing &amp; packet inspection.</p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-300">Wazuh SIEM</span>
+                <span class="text-cyberCyan">Intermediate / Lab</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full" style="width: 85%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Splunk Enterprise &amp; SPL</span>
+                <span class="text-cyberCyan">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full" style="width: 80%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Suricata NIDS</span>
+                <span class="text-cyberCyan">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full" style="width: 78%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Wireshark &amp; Tshark</span>
+                <span class="text-cyberCyan">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full" style="width: 85%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Burp Suite &amp; Nmap</span>
+                <span class="text-cyberCyan">Familiar</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Systems & Networking -->
+          <div class="p-6 rounded-2xl bg-cyberCard border border-slate-800 hover:border-cyberGreen/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-cyberGreen/10 border border-cyberGreen/30 flex items-center justify-center text-cyberGreen text-xl mb-4">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Systems &amp; Virtualization</h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">Infrastructure design, hypervisors &amp; network routing.</p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-300">Ubuntu / Debian Server</span>
+                <span class="text-cyberGreen">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberGreen h-full rounded-full" style="width: 90%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Windows Server &amp; AD Basics</span>
+                <span class="text-cyberGreen">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberGreen h-full rounded-full" style="width: 80%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">VirtualBox &amp; VMware</span>
+                <span class="text-cyberGreen">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberGreen h-full rounded-full" style="width: 92%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Cisco Packet Tracer</span>
+                <span class="text-cyberGreen">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberGreen h-full rounded-full" style="width: 88%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Kali Linux Lab Environments</span>
+                <span class="text-cyberGreen">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyberGreen h-full rounded-full" style="width: 86%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Languages & Frameworks -->
+          <div class="p-6 rounded-2xl bg-cyberCard border border-slate-800 hover:border-purple-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-4">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Languages &amp; Software Stack</h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">Applied programming, scripting, APIs &amp; databases.</p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-300">Python (OpenCV, Automation)</span>
+                <span class="text-purple-400">Proficient</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-400 h-full rounded-full" style="width: 90%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">SQL / Supabase / PostgreSQL</span>
+                <span class="text-purple-400">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-400 h-full rounded-full" style="width: 84%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">React.js &amp; Tailwind CSS</span>
+                <span class="text-purple-400">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-400 h-full rounded-full" style="width: 80%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Flask &amp; REST APIs</span>
+                <span class="text-purple-400">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-400 h-full rounded-full" style="width: 82%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono pt-1">
+                <span class="text-slate-300">Bash / Shell Scripting</span>
+                <span class="text-purple-400">Intermediate</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-400 h-full rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Certifications -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-award text-cyberCyan"></i> Official Certifications &amp; Accreditations
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Cert 1 -->
+            <div class="p-4 rounded-xl bg-cyberCard border border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-lg flex-shrink-0">
+                <i class="fa-brands fa-google"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white leading-tight">Google Cybersecurity Professional Certificate</h4>
+                <p class="text-xs text-slate-400 font-mono mt-1">Coursera / Google</p>
+                <span class="inline-block mt-2 text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                  Verified Credential
+                </span>
+              </div>
+            </div>
+
+            <!-- Cert 2 -->
+            <div class="p-4 rounded-xl bg-cyberCard border border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white leading-tight">Cyber Threat Management</h4>
+                <p class="text-xs text-slate-400 font-mono mt-1">Cisco Networking Academy</p>
+                <span class="inline-block mt-2 text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                  Verified Credential
+                </span>
+              </div>
+            </div>
+
+            <!-- Cert 3 -->
+            <div class="p-4 rounded-xl bg-cyberCard border border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-lg flex-shrink-0">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white leading-tight">Hardware and Upgrade Support</h4>
+                <p class="text-xs text-slate-400 font-mono mt-1">Cisco Networking Academy</p>
+                <span class="inline-block mt-2 text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                  Verified Credential
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP & EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4 mb-12">
+        <span class="text-cyberCyan font-mono text-sm tracking-wider">04. LEADERSHIP &amp; OPS</span>
+        <div class="h-px bg-slate-800 flex-1"></div>
+      </div>
+
+      <div class="relative border-l border-slate-800 ml-4 md:ml-32 space-y-12">
+        <!-- Timeline Item 1 -->
+        <div class="relative pl-8 group">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyberDark border-2 border-cyberCyan group-hover:scale-125 transition-transform"></div>
+
+          <div class="md:absolute md:-left-36 md:top-1 font-mono text-xs text-cyberCyan font-semibold mb-1 md:mb-0">
+            2023 – PRESENT
+          </div>
+
+          <div class="p-6 rounded-2xl bg-cyberCard border border-slate-800 hover:border-slate-700 transition-colors">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">Sangguniang Kabataan (SK) Councilor</h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-cyberNavy border border-cyberCyan/30 text-cyberCyan">Elected Official</span>
+            </div>
+            <p class="text-xs font-mono text-slate-400 mb-3">Barangay 11, Lipa City, Batangas</p>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+              <li>Spearheaded grassroots youth governance, program resource allocations, and public health campaigns serving local youth constituents.</li>
+              <li>Co-organized community athletic leagues, educational symposiums, and crisis response logistics during seasonal calamities.</li>
+              <li>Liaised with city government officials, practicing high-stakes communication, budget governance, and structured accountability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative pl-8 group">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyberDark border-2 border-purple-400 group-hover:scale-125 transition-transform"></div>
+
+          <div class="md:absolute md:-left-36 md:top-1 font-mono text-xs text-purple-400 font-semibold mb-1 md:mb-0">
+            2023 – 2027
+          </div>
+
+          <div class="p-6 rounded-2xl bg-cyberCard border border-slate-800 hover:border-slate-700 transition-colors">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">BS Information Technology — Cybersecurity</h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-cyberNavy border border-purple-500/30 text-purple-400">De La Salle Lipa</span>
+            </div>
+            <p class="text-xs font-mono text-slate-400 mb-3">College of Information Technology and Engineering</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Rigorous curriculum spanning network security, cryptographic protocols, defensive administration, ethical hacking concepts, and software system development. Lead developer for Thesis defense achieving <strong class="text-amber-400">1st Place Best Thesis Award</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION (CLEAN CREDENTIAL CARD) ==================== -->
+    <section id="contact" class="py-20 border-t border-slate-800/80 bg-cyberDark/90 relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-4 mb-12">
+          <span class="text-cyberCyan font-mono text-sm tracking-wider">05. ESTABLISH UPLINK</span>
+          <div class="h-px bg-slate-800 flex-1"></div>
+        </div>
+
+        <!-- Clean Centered Contact Card -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-cyberCard border border-cyberCyan/30 shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-cyberCyan/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+          <div class="space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyberGreen/10 border border-cyberGreen/30 text-cyberGreen text-xs font-mono mb-3">
+                <span class="w-2 h-2 rounded-full bg-cyberGreen animate-pulse"></span>
+                <span>486-Hour On-The-Job Training Availability</span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's Connect &amp; Secure What Matters</h2>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed max-w-2xl">
+              I am actively interviewing with SOC operations teams, cybersecurity consultancies, and IT engineering departments for my 486-hour internship starting this term. Reach out directly for CV requests, technical discussion, or collaborative initiatives.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 font-mono text-xs">
+              <!-- Location Card -->
+              <div class="p-4 rounded-xl bg-cyberDark/90 border border-slate-800 space-y-1.5">
+                <div class="text-cyberCyan flex items-center gap-2">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span class="text-[10px] text-slate-500 uppercase">Location</span>
+                </div>
+                <div class="text-slate-200 font-semibold">Lipa City, Batangas</div>
+                <div class="text-slate-400 text-[11px]">Metro Manila (Hybrid / On-Site)</div>
+              </div>
+
+              <!-- Direct Email Card -->
+              <div class="p-4 rounded-xl bg-cyberDark/90 border border-slate-800 space-y-1.5">
+                <div class="text-cyberGreen flex items-center gap-2">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span class="text-[10px] text-slate-500 uppercase">Direct Email</span>
+                </div>
+                <div class="text-slate-200 font-semibold truncate" title="torreskyanprince@gmail.com">torreskyanprince@gmail.com</div>
+                <button onclick="copyEmailToClipboard()" class="text-cyberCyan text-[11px] hover:underline flex items-center gap-1 mt-1">
+                  <i class="fa-regular fa-copy"></i> Copy Address
+                </button>
+              </div>
+
+              <!-- Academic Card -->
+              <div class="p-4 rounded-xl bg-cyberDark/90 border border-slate-800 space-y-1.5">
+                <div class="text-purple-400 flex items-center gap-2">
+                  <i class="fa-solid fa-id-badge"></i>
+                  <span class="text-[10px] text-slate-500 uppercase">Affiliation</span>
+                </div>
+                <div class="text-slate-200 font-semibold">De La Salle Lipa</div>
+                <div class="text-slate-400 text-[11px]">BSIT - Cybersecurity Senior</div>
+              </div>
+            </div>
+
+            <!-- Direct Action & Social Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
+              <div class="flex flex-wrap items-center gap-3">
+                <a 
+                  href="mailto:torreskyanprince@gmail.com" 
+                  class="px-5 py-2.5 rounded-lg bg-cyberCyan text-cyberDark font-bold font-mono text-xs hover:bg-white hover:shadow-glow-cyan transition-all flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-paper-plane"></i> Send Direct Email
+                </a>
+                <button 
+                  onclick="copyEmailToClipboard()" 
+                  class="px-5 py-2.5 rounded-lg border border-slate-700 bg-cyberNavy hover:border-cyberCyan text-slate-300 hover:text-cyberCyan font-mono text-xs transition-all flex items-center gap-2"
+                >
+                  <i class="fa-regular fa-copy"></i> Copy Email
+                </button>
+              </div>
+
+              <!-- Social Links: LinkedIn & GitHub Only -->
+              <div class="flex items-center gap-3">
+                <a 
+                  href="https://www.linkedin.com/in/kyan-torres-724a9b347/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  title="LinkedIn Profile"
+                  class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 hover:border-cyberCyan hover:text-cyberCyan flex items-center justify-center text-slate-400 transition-all shadow-sm"
+                >
+                  <i class="fa-brands fa-linkedin-in text-base"></i>
+                </a>
+
+                <a 
+                  href="https://github.com/torreskyan" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  title="GitHub Profile"
+                  class="w-10 h-10 rounded-lg bg-cyberDark border border-slate-800 hover:border-cyberCyan hover:text-cyberCyan flex items-center justify-center text-slate-400 transition-all shadow-sm"
+                >
+                  <i class="fa-brands fa-github text-base"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800 bg-cyberDark py-8 font-mono text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-cyberCyan font-bold">KT</span>
+        <span>© <span id="currentYear"></span> Kyan Prince D. Torres. All Rights Reserved.</span>
+      </div>
+
+      <div class="text-slate-400 flex items-center gap-4">
+        <span><i class="fa-solid fa-code-commit text-cyberCyan"></i> Built for SOC &amp; DevSecOps</span>
+        <span>•</span>
+        <span>De La Salle Lipa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Set dynamic current year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMenu);
+    }
+
+    // Copy Email to Clipboard helper
+    function copyEmailToClipboard() {
+      const email = "torreskyanprince@gmail.com";
+      const dummy = document.createElement("input");
+      document.body.appendChild(dummy);
+      dummy.value = email;
+      dummy.select();
+      document.execCommand("copy");
+      document.body.removeChild(dummy);
+
+      const btnText = document.getElementById('copyEmailBtnText');
+      if (btnText) {
+        btnText.textContent = "Email Copied!";
+        setTimeout(() => {
+          btnText.textContent = "Copy Email";
+        }, 2200);
+      }
+    }
+
+    // Projects Filtering Logic
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-cat') === category) {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md bg-cyberCyan text-cyberDark font-bold transition-all";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md bg-cyberCard border border-slate-700 text-slate-300 hover:border-cyberCyan transition-all";
+        }
+      });
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Interactive Terminal Simulation Logic
+    const terminalBody = document.getElementById('terminalBody');
+    const terminalInput = document.getElementById('terminalInput');
+
+    function appendTerminalOutput(command, outputHtml) {
+      const block = document.createElement('div');
+      block.className = 'mt-2';
+      block.innerHTML = `
+        <div><span class="text-cyberGreen font-bold">kyan@soc-node:~$</span> <span class="text-white">${escapeHtml(command)}</span></div>
+        <div class="pl-2 mt-1 text-slate-300 border-l border-cyberCyan/30">${outputHtml}</div>
+      `;
+      terminalBody.appendChild(block);
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function handleTerminalCommand(e) {
+      e.preventDefault();
+      const rawCmd = terminalInput.value.trim();
+      if (!rawCmd) return;
+
+      const cmd = rawCmd.toLowerCase();
+      terminalInput.value = '';
+
+      switch (cmd) {
+        case 'help':
+          appendTerminalOutput(rawCmd, `
+            <div class="space-y-1">
+              <div><strong class="text-cyberCyan">whoami</strong> - Identity &amp; focus</div>
+              <div><strong class="text-cyberCyan">contact</strong> - Profile picture &amp; full contact details</div>
+              <div><strong class="text-cyberCyan">skills</strong> - Technical stack breakdown</div>
+              <div><strong class="text-cyberCyan">projects</strong> - Key defense &amp; engineering repos</div>
+              <div><strong class="text-cyberCyan">certs</strong> - Verified industry credentials</div>
+              <div><strong class="text-cyberCyan">status</strong> - Internship readiness information</div>
+              <div><strong class="text-cyberCyan">clear</strong> - Reset the screen log</div>
+            </div>
+          `);
+          break;
+
+        case 'clear':
+          terminalBody.innerHTML = `
+            <div class="text-slate-500">// Terminal cleared. Type <span class="text-cyberCyan font-semibold">help</span> for commands.</div>
+          `;
+          break;
+
+        case 'whoami':
+          appendTerminalOutput(rawCmd, `
+            <strong>Kyan Prince D. Torres</strong><br/>
+            BS Information Technology (Cybersecurity Track) at De La Salle Lipa.<br/>
+            Elected SK Councilor (Brgy 11 Lipa City) &amp; Best Thesis Winner for Project ZONEX.
+          `);
+          break;
+
+        case 'skills':
+          appendTerminalOutput(rawCmd, `
+            • <strong>Defensive Sec:</strong> Wazuh SIEM, Splunk Enterprise, Suricata NIDS, Wireshark, Nmap<br/>
+            • <strong>Systems:</strong> Linux (Ubuntu/Debian), Windows Server, VMware, VirtualBox, Cisco Packet Tracer<br/>
+            • <strong>Software:</strong> Python, React.js, Flask, YOLOv11 Computer Vision, SQL, Supabase
+          `);
+          break;
+
+        case 'projects':
+          appendTerminalOutput(rawCmd, `
+            1. <strong>Project ZONEX</strong> (1st Place Best Thesis) - Contactless PUV traffic detection w/ YOLOv11 &amp; IP Cameras.<br/>
+            2. <strong>HoneyShield SOC</strong> - Distributed honeypot deception network &amp; active mitigation.<br/>
+            3. <strong>Virtual SOC Lab</strong> - Wazuh + Splunk + Suricata enterprise telemetry pipeline.<br/>
+            4. <strong>SecTools</strong> - Automated PCAP parsers and vulnerability scanning tools.
+          `);
+          break;
+
+        case 'certs':
+          appendTerminalOutput(rawCmd, `
+            ✔ Google Cybersecurity Professional Certificate (Coursera)<br/>
+            ✔ Cisco Networking Academy: Cyber Threat Management<br/>
+            ✔ Cisco Networking Academy: Hardware and Upgrade Support
+          `);
+          break;
+
+        case 'status':
+          appendTerminalOutput(rawCmd, `
+            <span class="text-cyberGreen font-bold">[READY]</span> 486-hour Cybersecurity / SOC Analyst OJT.<br/>
+            Locations: Lipa City, Batangas / Metro Manila (On-Site &amp; Hybrid).
+          `);
+          break;
+
+        case 'contact':
+          appendTerminalOutput(rawCmd, `
+            <div class="my-3 p-4 rounded-xl bg-cyberNavy/80 border border-cyberCyan/40 shadow-glow-sm">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border-2 border-cyberCyan/70 shadow-glow-cyan flex-shrink-0 bg-cyberDark">
+                  <img 
+                    src="profile.png" 
+                    alt="Kyan Prince Torres" 
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.onerror=null; this.src='profile.jpg';"
+                  />
+                </div>
+                <div class="space-y-1.5 text-xs text-center sm:text-left font-mono">
+                  <div class="text-white font-bold text-sm">Kyan Prince D. Torres</div>
+                  <div class="text-cyberCyan text-xs font-semibold">Cybersecurity Specialist &amp; SOC Analyst</div>
+                  <div class="text-slate-300 pt-1">
+                    <span class="text-slate-500">Email:</span> 
+                    <a href="mailto:torreskyanprince@gmail.com" class="text-cyberGreen hover:underline font-semibold">torreskyanprince@gmail.com</a>
+                  </div>
+                  <div class="text-slate-300">
+                    <span class="text-slate-500">Target:</span> 
+                    <span class="text-emerald-400 font-bold">486 Hours OJT</span> (Lipa / Metro Manila)
+                  </div>
+                  <div class="text-slate-400">
+                    <span class="text-slate-500">Institution:</span> De La Salle Lipa (DLSL)
+                  </div>
+                  <div class="pt-2 flex flex-wrap gap-2 justify-center sm:justify-start">
+                    <a href="https://www.linkedin.com/in/kyan-torres-724a9b347/" target="_blank" class="px-2.5 py-1 rounded bg-cyberDark border border-cyberCyan/40 text-cyberCyan hover:bg-cyberCyan hover:text-black transition-colors">
+                      <i class="fa-brands fa-linkedin-in mr-1"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/torreskyan" target="_blank" class="px-2.5 py-1 rounded bg-cyberDark border border-slate-700 text-slate-300 hover:border-cyberCyan hover:text-white transition-colors">
+                      <i class="fa-brands fa-github mr-1"></i> GitHub
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-slate-400 text-[10px] mt-1">// Uplink established. Direct contact links active above.</div>
+          `);
+          break;
+
+        default:
+          appendTerminalOutput(rawCmd, `
+            <span class="text-rose-400">zsh: command not found: ${escapeHtml(rawCmd)}</span>. Type <strong class="text-cyberCyan">help</strong> to see available operations.
+          `);
+      }
+    }
+  </script>
+</body>
+</html>
