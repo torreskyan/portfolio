@@ -96,6 +96,39 @@
       animation: radarPulse 3s infinite ease-in-out;
     }
   </style>
+  <style>
+    /* Minimal, editorial visual system with a quiet security-console accent. */
+    :root { color-scheme: dark; --ink: #e8edf0; --muted: #9aa8ad; --surface: #10171b; --line: #28343a; --accent: #79c7b7; }
+    html { background: #0b1013; }
+    body { background: #0b1013 !important; color: var(--ink); }
+    header { background: rgba(11,16,19,.94) !important; border-color: var(--line) !important; backdrop-filter: blur(14px); }
+    .bg-grid { background-color: #0b1013; background-image: linear-gradient(to right, rgba(148,163,184,.018) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.018) 1px, transparent 1px); background-size: 56px 56px; }
+    .scanline-overlay, body > .fixed.blur-\[130px\], body > .fixed.blur-\[140px\] { display: none !important; }
+    h1, h2, h3 { letter-spacing: -.045em; }
+    h1 { line-height: 1.04 !important; }
+    main section { scroll-margin-top: 6rem; }
+    .bg-cyberCyan { background-color: var(--accent) !important; }
+    .text-cyberCyan { color: var(--accent) !important; }
+    .text-cyberGreen, .text-emerald-400 { color: #a5c9b1 !important; }
+    .bg-cyberDark { background-color: #0b1013 !important; }
+    .bg-cyberNavy, .bg-cyberCard { background-color: var(--surface) !important; }
+    [class*="border-cyberCyan/"], [class*="border-cyberGreen/"], [class*="border-purple-500/"] { border-color: var(--line) !important; }
+    [class*="shadow-"] { box-shadow: none !important; }
+    .radar-pulse, .animate-ping { animation: none !important; }
+    .rounded-2xl, .rounded-xl { border-radius: .75rem !important; }
+    .project-card { border-color: var(--line) !important; transition: border-color .18s ease, transform .18s ease; }
+    .project-card:hover { border-color: rgba(121,199,183,.65) !important; transform: translateY(-2px); }
+    a, button { transition-duration: 180ms !important; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 640px) {
+      header > div { height: 4.25rem !important; }
+      main section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      main section:first-child { padding-top: 3.5rem; }
+      main section:first-child .grid-cols-3 { grid-template-columns: 1fr; }
+      main section:first-child .grid-cols-3 > div { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
 </head>
 <body class="bg-cyberDark text-slate-200 font-sans antialiased selection:bg-cyberCyan selection:text-black relative">
   <!-- Scanline subtle aesthetic layer -->
